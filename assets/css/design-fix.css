@@ -1,0 +1,43 @@
+/* 광고주 하위 화면 공통 디자인 보정 (2026-12-26).
+   각 화면 <head> 맨 앞의 <style id="tv-design-fix-layer">@layer tvfix;</style> 와 짝을 이룬다.
+   글자색 클래스가 레이어 안의 !important 라서, 먼저 선언해 둔 tvfix 레이어 안에서 덮어쓴다.
+   메인(index.html)은 같은 내용을 화면 안 <style id="tv-design-fix"> 에 갖고 있다.
+   trevity.com 운영본(meeneex2-spec/trevity.com PR 15)과 같은 내용. */
+
+/* 읽기 어려운 연한 글자를 이미 쓰고 있는 색으로 */
+@layer tvfix{
+h6 .text-red-400,h5 .text-red-500{color:#e14e6c!important}
+h5 .text-gray-400{color:#595959!important}
+[class*="bg-[#f7f7f7]"] .text-gray-400{color:#595959!important}
+}
+h6 .text-red-400,h5 .text-red-500{font-weight:700}
+body .tvwhy-d{color:#595959}
+body .tvwhy-src{color:#737373}
+
+/* 푸터 아래 흰 띠: 옛 채팅 도구가 남긴 빈 상자 */
+#ch-plugin{display:none!important}
+
+/* 휴대폰 메뉴: 열려 있을 때 닫기 모양으로 */
+.tvh-burger span{transition:transform .2s,opacity .2s}
+.tvh-mtg:checked + .tvh-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.tvh-mtg:checked + .tvh-burger span:nth-child(2){opacity:0}
+.tvh-mtg:checked + .tvh-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* 언어 선택이 두 줄로 꺾이지 않게 */
+body .tvx-lang-btn{white-space:nowrap}
+
+@media (max-width:767px){
+/* 헬프센터: 휴대폰에는 키보드 단축키 안내가 필요 없다 */
+body .tvdoc-sw-in kbd{display:none}
+/* 문의 양식: 16px 미만이면 아이폰에서 입력칸을 누를 때 화면이 확대된다 */
+body .iq-row input[type=text],body .iq-row input[type=tel],body .iq-row input[type=email],body .iq-row select,body .iq-row textarea{font-size:16px}
+}
+
+/* 접힌 폴드(340 이하) */
+@media (max-width:340px){
+body .tvh-in{padding:0 12px;gap:6px}
+body .tvh-burger{width:32px;padding:8px 4px}
+body .tvh-cta{margin-left:0;padding:0 10px}
+body .tvwhy-card{padding-left:12px;padding-right:12px}
+body .tvwhy-num{font-size:26px}
+}
