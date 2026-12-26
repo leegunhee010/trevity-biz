@@ -41,3 +41,31 @@ body .tvh-cta{margin-left:0;padding:0 10px}
 body .tvwhy-card{padding-left:12px;padding-right:12px}
 body .tvwhy-num{font-size:26px}
 }
+
+/* ───────── 언어별·모바일 보정 (2026-12-26 2차) ───────── */
+
+/* 베트남어·태국어 첫 화면: 한국어 첫 화면과 같은 보정 (한국어는 화면 안 <style id="tv-design-fix"> 에 있다) */
+@media (min-width:1280px){
+html:not([lang="ko"]) body .tvc-total{right:max(0px,calc(50% - 785px));width:min(330px,calc(50vw - 420px))}
+html:not([lang="ko"]) body .tvc-total .n{font-size:min(44px,calc((50vw - 420px) * .128))}
+}
+@media (min-width:1280px) and (max-width:1599px){html:not([lang="ko"]) body .tvc-arrow{display:none}}
+html:not([lang="ko"]) body .tvg-c b em{color:#595959}
+html:not([lang="ko"]) body .tvg-c.hot b,html:not([lang="ko"]) body .tvg-c.hot b em{color:#e14e6c}
+
+@media (max-width:767px){
+/* 서비스 화면 비교 제목: 글자 크기가 화면 안에 36px 로 적혀 있어 휴대폰에서 베트남어는 8줄까지 늘어난다
+   → 바로 위 구역 제목(.tvpain-h2)과 같은 24px */
+body h2[style*="font-size:36px"]{font-size:24px!important;letter-spacing:-.48px!important}
+
+/* 누르는 영역: 모양·위치는 그대로 두고 손가락이 닿는 범위만 넓힌다 */
+body .tvh-cta,body .tvx-lang-btn,body .tvp3-more,body footer a,body a[class*="w-fit"][class*="p-[2px]"],body a:has(> button.flex),body .iq-agree a{position:relative}
+body .tvh-cta::after,body .tvx-lang-btn::after{content:"";position:absolute;inset:-6px -2px}
+body .tvp3-more::after,body a:has(> button.flex)::after{content:"";position:absolute;inset:-10px 0}
+body .iq-agree a::after{content:"";position:absolute;inset:-8px 0}
+body a[class*="w-fit"][class*="p-[2px]"]::after{content:"";position:absolute;inset:-6px 0}
+body footer a::after{content:"";position:absolute;inset:-4px 0}
+/* 헬프센터 검색칸: 상자 높이는 그대로(44px), 입력칸이 상자 전체 높이를 쓰게 */
+body .tvdoc-sw-in{padding-top:0;padding-bottom:0}
+body .tvdoc-sw-in input{height:44px}
+}
