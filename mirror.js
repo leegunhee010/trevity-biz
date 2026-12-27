@@ -58,16 +58,32 @@
     setTimeout(fallbackCheck, 1200);
   });
 
-  // 3) 영상 자동재생 (음소거 필수)
-  function playAll() {
-    document.querySelectorAll('video').forEach(function (v) {
-      v.muted = true;
-      v.loop = true;
-      v.playsInline = true;
-      var p = v.play();
-      if (p && p.catch) p.catch(function () {});
-    });
+  // 3) 영상 자동재생 (음소거 필수) — 화면에 보이는 영상만 재생한다.
+  //    서비스 화면 첫 구역에는 영상 20개가 한 줄로 놓여 있고 그중 3~6개만 보인다.
+  //    전부 한꺼번에 재생하면 보이지 않는 영상까지 받아 첫 접속에 10MB 안팎이 든다.
+  var vids = Array.prototype.slice.call(document.querySelectorAll('video'));
+  function prep(v) { v.muted = true; v.loop = true; v.playsInline = true; }
+  function play(v) {
+    prep(v);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
   }
-  playAll();
-  document.addEventListener('visibilitychange', playAll);
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        en.target._tvShown = en.isIntersecting;
+        if (en.isIntersecting) play(en.target);
+        else en.target.pause();
+      });
+    }, { rootMargin: '200px 0px' });
+    vids.forEach(function (v) { prep(v); vio.observe(v); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) return;
+      vids.forEach(function (v) { if (v._tvShown) play(v); });
+    });
+  } else {
+    var playAll = function () { vids.forEach(play); };
+    playAll();
+    document.addEventListener('visibilitychange', playAll);
+  }
 })();

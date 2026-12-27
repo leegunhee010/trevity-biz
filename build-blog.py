@@ -69,9 +69,9 @@ for p in POSTS:
 STYLE = '''<style id="blog-style">
 html{scroll-behavior:smooth}
 .tv-blog{max-width:1084px;margin:0 auto;padding:64px 20px 120px;display:flex;gap:48px;align-items:flex-start}
-.tv-side{flex:0 0 232px;position:sticky;top:100px}
+.tv-side{flex:0 0 267px;position:sticky;top:100px}
 .tv-search{display:flex;border:1.5px solid #e5e7eb;border-radius:10px;overflow:hidden;background:#fff}
-.tv-search input{flex:1;border:none;outline:none;padding:12px 14px;font-size:14.5px;font-family:inherit}
+.tv-search input{flex:1;min-width:0;border:none;outline:none;padding:12px 14px;font-size:14.5px;font-family:inherit}
 .tv-search button{border:none;background:none;padding:0 14px;cursor:pointer;color:#fa6781}
 .tv-side h3{margin:32px 0 12px;font-size:16px;font-weight:700;color:#1f1f1f;letter-spacing:-0.32px}
 .tv-cats{list-style:none;padding:0;margin:0}
@@ -129,7 +129,8 @@ FILTER_JS = '''<script>
   function apply() {
     var q = (input.value || '').trim().toLowerCase();
     var shown = 0;
-    items.forEach(function (it) {
+    // 카드는 그릴 때마다 새로 만들어지므로(renderBlogList) 누를 때마다 지금 화면의 카드를 찾는다
+    document.querySelectorAll('.tv-card').forEach(function (it) {
       var ok = (cur === 'all' || it.getAttribute('data-cat') === cur)
             && (!q || it.getAttribute('data-title').toLowerCase().indexOf(q) !== -1);
       it.style.display = ok ? '' : 'none';
@@ -168,7 +169,7 @@ list_page = (make_head('블로그')
     + '<div style="flex:1"><div class="tv-grid">' + ''.join(cards) + '</div>'
     + '<div class="tv-empty" style="display:none">검색 결과가 없습니다.</div></div>'
     + '</div>' + footer + FILTER_JS
-    + '<script src="./mirror.js?v=2"></script></body></html>')
+    + '<script src="./mirror.js?v=3"></script></body></html>')
 open('blog.html', 'w', encoding='utf-8').write(list_page)
 print('blog.html written:', len(list_page))
 
@@ -186,7 +187,7 @@ for p in POSTS:
         + body
         + '<a class="tv-back" href="./blog.html">← 블로그 목록으로</a>'
         + '</article>' + footer
-        + '<script src="./mirror.js?v=2"></script></body></html>')
+        + '<script src="./mirror.js?v=3"></script></body></html>')
     open(p['slug'] + '.html', 'w', encoding='utf-8').write(art)
     print(p['slug'] + '.html written')
 

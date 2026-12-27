@@ -241,7 +241,7 @@ html = html.replace('</head>', STYLE + '</head>')
 bodytag = re.search(r'<body[^>]*>', html)
 html = html[:bodytag.end()] + build_header('한국제품 해외수출 마케팅') + html[bodytag.end():]
 if 'mirror.js' not in html:
-    html = html.replace('</body>', '<script src="./mirror.js?v=2"></script></body>')
+    html = html.replace('</body>', '<script src="./mirror.js?v=3"></script></body>')
 open('index.html', 'w', encoding='utf-8').write(html)
 print('F done. final size:', len(html))
 
@@ -258,7 +258,7 @@ checks = {
     'packages앵커': html.count('id="packages"'),
     '스타터카드': html.count('스타터 · 10명'),
     '새nav': html.count('class="tvh"'),
-    'mirror': html.count('mirror.js?v=2'),
+    'mirror': html.count('mirror.js?v=3'),
     'footer': html.count('<footer'),
     '영상': html.count('<video'),
 }

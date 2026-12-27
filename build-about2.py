@@ -209,6 +209,6 @@ B.append(
 page = (head + STYLE
         + '<body class="max-[767px]:min-w-[360px] min-[767px]:min-w-[1440px]">'
         + hdr + mhdr + ''.join(B) + footer
-        + '<script src="./mirror.js?v=2"></script></body></html>')
+        + '<script src="./mirror.js?v=3"></script></body></html>')
 open('about.html', 'w', encoding='utf-8').write(page)
 print('about.html v2 written:', len(page))
