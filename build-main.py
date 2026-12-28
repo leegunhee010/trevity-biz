@@ -183,6 +183,6 @@ B.append(
 page = (head + STYLE
         + '<body class="max-[767px]:min-w-[360px] min-[767px]:min-w-[1440px]">'
         + header + ''.join(B) + footer
-        + '<script src="./mirror.js?v=2"></script></body></html>')
+        + '<script src="./mirror.js?v=3"></script></body></html>')
 open('index.html', 'w', encoding='utf-8').write(page)
 print('new main index.html written:', len(page))

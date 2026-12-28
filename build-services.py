@@ -150,7 +150,7 @@ def page(fname, active, label, h1, sub, cards_html, extra=''):
     html = (head + SVC_STYLE
             + '<body class="max-[767px]:min-w-[360px] min-[767px]:min-w-[1440px]">'
             + build_header(active) + body + extra + STEPS + WHY + CTA + footer
-            + '<script src="./mirror.js?v=2"></script></body></html>')
+            + '<script src="./mirror.js?v=3"></script></body></html>')
     open(fname, 'w', encoding='utf-8').write(html)
     print(fname, len(html))
 
@@ -272,7 +272,7 @@ help_head = re.sub(r'<title>[^<]*</title>', '<title>고객센터 | 트래비티<
 help_html = (help_head + SVC_STYLE
     + '<body class="max-[767px]:min-w-[360px] min-[767px]:min-w-[1440px]">'
     + build_header('고객센터') + help_body + CTA + footer
-    + '<script src="./mirror.js?v=2"></script></body></html>')
+    + '<script src="./mirror.js?v=3"></script></body></html>')
 open('help.html', 'w', encoding='utf-8').write(help_html)
 print('help.html', len(help_html))
 
